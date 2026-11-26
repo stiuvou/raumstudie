@@ -1,8 +1,8 @@
 # Raumstudie
 
-**Passt das Sofa besser an die linke oder an die rechte Wand?** Lade einen Grundriss hoch und probiere beide Varianten aus. Raumstudie baut zuerst die leere Wohnung in 3D. Anschliessend kannst du Möbel umstellen und die Varianten aus demselben Blickwinkel vergleichen.
+**Wie möchtest du in deiner neuen Wohnung leben?** Erzähle Raumstudie von einem Raum, den du einrichten möchtest, und einem Möbel, das mitzieht. Du kannst einen Grundriss anhängen oder einfach mit einer Idee starten. Der Coach entwickelt mit dir eine Stilrichtung, vergleicht passende Möbel und behält dein Budget im Blick. Wenn du dich für eine Einrichtung entschieden hast, siehst du sie im massstäblichen Modell und in den Raumansichten.
 
-[**Raumstudie 0.3.2 · Plugin-ZIP herunterladen**](https://github.com/stiuvou/raumstudie/releases/download/v0.3.2/Raumstudie-0.3.2-Plugin.zip) · [Testgrundriss (PDF)](https://github.com/stiuvou/raumstudie/releases/download/v0.3.2/Testgrundriss-Atelier.pdf)
+[**Raumstudie 0.4.0 · Plugin-ZIP herunterladen**](https://github.com/stiuvou/raumstudie/releases/download/v0.4.0/Raumstudie-0.4.0-Plugin.zip) · [Testgrundriss (PDF)](https://github.com/stiuvou/raumstudie/releases/download/v0.4.0/Testgrundriss-Atelier.pdf)
 
 ![Zwei Modellansichten vom Eingang des fiktiven Ateliers. Die Stellpläne darunter zeigen die beiden Positionen von Sofa und Tisch.](beispiel/Atelier-Vergleich.png)
 
@@ -10,7 +10,7 @@
 
 **Der ZIP-Upload erfolgt im Browser.** Eine Person mit Upload-Berechtigung im verwalteten ChatGPT-Workspace richtet das Plugin einmal ein. Wer im Workspace Zugriff erhält, kann es anschliessend in der Desktop-App auswählen.
 
-1. Lade **`Raumstudie-0.3.2-Plugin.zip`** über den Link oben herunter. Lass die Datei gepackt.
+1. Lade **`Raumstudie-0.4.0-Plugin.zip`** über den Link oben herunter. Lass die Datei gepackt.
 2. Öffne die [OpenAI-Admin-Konsole](https://admin.openai.com/) **im Browser** und wähle deinen ChatGPT-Workspace. Gehe zu **Plugins → Hinzufügen → Plugin hochladen** und wähle die ZIP-Datei. Gib Raumstudie für die vorgesehenen Tester:innen frei.
 3. Öffne **ChatGPT Desktop** mit demselben Workspace. Wähle in der Seitenleiste **Plugins → Dein Workspace → Raumstudie**. Klicke auf **Installieren**, falls die Schaltfläche erscheint.
 4. Starte einen neuen Chat, tippe `@` und wähle **Raumstudie**. Hänge jetzt deinen Grundriss oder das Test-PDF an.
@@ -22,7 +22,7 @@ Fehlt der Upload in der Admin-Konsole, kann eine berechtigte Person in deinem Wo
 Wer **Work oder Codex lokal** in der Desktop-App nutzt und die **Codex CLI mit Plugin-Unterstützung** installiert hat, kann Raumstudie direkt aus diesem GitHub-Repository einrichten. Führe im Terminal aus:
 
 ```sh
-codex plugin marketplace add stiuvou/raumstudie --ref v0.3.2
+codex plugin marketplace add stiuvou/raumstudie --ref v0.4.0
 codex plugin add raumstudie@wohnatelier
 ```
 
@@ -30,19 +30,19 @@ Beende die Desktop-App vollständig und öffne sie erneut. Starte eine **lokale*
 
 ## Erster Test mit dem Atelier
 
-Hänge den [Testgrundriss](https://github.com/stiuvou/raumstudie/releases/download/v0.3.2/Testgrundriss-Atelier.pdf) in einem neuen Chat mit Raumstudie an und gib diesen Auftrag ein:
+Starte einen neuen Chat mit Raumstudie. Hänge den [Testgrundriss](https://github.com/stiuvou/raumstudie/releases/download/v0.4.0/Testgrundriss-Atelier.pdf) an und probiere diesen Einstieg:
 
-> Plane dieses Atelier mit einem salbeigrünen Zweisitzer und einem kleinen Holztisch. Baue zuerst das leere 3D-Modell. Zeige mir danach zwei Stellpläne und beide Ansichten vom Eingang aus.
+> Mein dunkelblaues Sofa zieht mit. Ich möchte im Atelier zu zweit essen und gelegentlich Freund:innen einladen. Bei den Möbeln bin ich unsicher. Hilf mir herauszufinden, was hier passt.
 
-Im Plan stehen die Innenmasse von **5,00 × 4,00 m**. Die Raumhöhe ist absichtlich offen. Wenn Raumstudie danach fragt, antworte mit **«Die lichte Raumhöhe beträgt 2,60 m.»** Prüfe anschliessend, ob die Tür dem zweigeteilten Fenster gegenüberliegt und ob das Sofa bei gleichem Kamerastandort die Seite wechselt.
+Für den Test misst das Atelier innen **5,00 × 4,00 m**, die lichte Raumhöhe beträgt **2,60 m**. Gib die Höhe an, wenn sie für die Planung gebraucht wird. Du kannst im Gespräch etwa einen Rahmen von **CHF 1’200 für Tisch und Stühle** setzen. Lass dir zwei konkrete Tische vergleichen und sag, wenn dir einer zu wuchtig ist. Der Coach greift den Grund bei der nächsten Auswahl auf. Wenn dir die besprochene Zusammenstellung zusagt, genügt «Genau so, zeig mir das Atelier vom Eingang aus».
 
-Du kannst die [Beispielergebnisse als ZIP](https://github.com/stiuvou/raumstudie/releases/download/v0.3.2/Atelier-Ergebnisse.zip) auch direkt ansehen. Entpacke die Datei und öffne `Vergleich.html` für beide Stellpläne und Modelle. In `Ansicht-A` und `Ansicht-B` liegen die Originalrender.
+Die folgenden Dateien zeigen den technischen Modellvergleich mit einem salbeigrünen Beispielsofa. Du kannst die [Beispielergebnisse als ZIP](https://github.com/stiuvou/raumstudie/releases/download/v0.4.0/Atelier-Ergebnisse.zip) auch direkt ansehen. Entpacke die Datei und öffne `Vergleich.html` für beide Stellpläne und Modelle. In `Ansicht-A` und `Ansicht-B` liegen die Originalrender.
 
 ## Den eigenen Grundriss verwenden
 
 Hänge einen gut lesbaren Grundriss als PDF, PNG oder JPEG an. Eine beschriftete Wandlänge oder eine klar abgegrenzte Nettofläche hilft beim Skalieren. Gib die lichte Raumhöhe an, wenn du sie kennst. Für ein vorhandenes Möbel helfen ein Foto und die Aussenmasse.
 
-Du erhältst ein **3D-Modell als GLB**, einen **Stellplan als SVG** und auf Wunsch eine **Ansicht aus dem möblierten Modell**. Für eine fotografische Ausarbeitung braucht der Chat zusätzlich Bildbearbeitung mit Referenzbild. Der Originalrender bleibt zum Vergleichen verfügbar.
+Am Schluss erhältst du die gewählte Einrichtung als **3D-Modell (GLB)**, **Stellplan (SVG)** und **Raumansicht** sowie die Einkaufsliste. Für aktuelle Produktpreise und Händlerlinks braucht der Chat Webzugriff. Fehlt ein verwendbares Hersteller-3D-Modell, kennzeichnet Raumstudie die vereinfachte Form. Für eine fotografische Ausarbeitung braucht der Chat zusätzlich Bildbearbeitung mit Referenzbild. Der Originalrender bleibt zum Vergleichen verfügbar.
 
 <details>
 <summary>Beispiel auf dem eigenen Rechner nachbauen</summary>

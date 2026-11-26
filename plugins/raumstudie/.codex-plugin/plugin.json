@@ -1,8 +1,8 @@
 {
   "interface": {
     "displayName": "Raumstudie",
-    "shortDescription": "From floor plan to 3D model",
-    "longDescription": "Upload a floor plan to see how your furniture fits. Raumstudie checks the scale and asks about missing dimensions or unclear openings before building the empty room. Download the 3D model (GLB) and floor plan (SVG), then try different furniture layouts from the same viewpoint. Where image editing is available, request a photographic view based on the original model render. Accuracy depends on the plan and the measurements you provide. For help with Raumstudie, email nicolas@stiuvou.ch. Nicolas Glauser personally handles and replies to these enquiries.",
+    "shortDescription": "Your home furnishing coach",
+    "longDescription": "Plan your home with a furnishing coach. Start with how you use the room, what you want to keep, and the materials you enjoy. Compare layouts and specific furniture models with measurements, prices and sources where web search is available. Once you choose the arrangement, Raumstudie checks it against your floor plan and creates the 3D model, floor plan and room views. A photographic finish requires image editing. You can also request just an empty model. For support, contact Nicolas Glauser at nicolas@stiuvou.ch.",
     "category": "Productivity",
     "defaultPrompt": [
       "Build the empty 3D model from my floor plan. Ask me about any missing measurements.",
@@ -15,8 +15,8 @@
     "capabilities": []
   },
   "name": "raumstudie",
-  "version": "0.3.2",
-  "description": "Build a 3D model from a floor plan, compare furniture layouts and create room views from the model.",
+  "version": "0.4.0",
+  "description": "Choose a layout and real furniture with a furnishing coach, then see the selected design in a floor plan and model-based room views.",
   "author": {
     "name": "Stiuvou GmbH",
     "email": "nicolas@stiuvou.ch",
@@ -28,15 +28,15 @@
     "com.openai": {
       "publication": {
         "countries": [],
-        "release_notes": "Added a direct support contact for Raumstudie. Nicolas Glauser personally handles support for Stiuvou GmbH.",
+        "release_notes": "Added step-by-step furnishing guidance, furniture research, budget comparisons and a design choice before room visualization.",
         "translations": {
           "de-CH": {
-            "subtitle": "Vom Grundriss zum 3D-Modell",
-            "description": "Passt dein Sofa an die Fensterwand? Lade deinen Grundriss hoch. Raumstudie prüft den Massstab und fragt bei fehlenden Massen oder unklaren Öffnungen nach. Lade das leere 3D-Modell (GLB) und den Stellplan (SVG) herunter und vergleiche anschliessend verschiedene Möblierungen aus demselben Blickwinkel. Wenn die Bildbearbeitung verfügbar ist, kannst du aus dem Originalrender eine fotografische Ansicht erstellen lassen. Die Genauigkeit hängt vom Plan und deinen Massangaben ab. Hilfe zu Raumstudie bekommst du bei Nicolas Glauser. Er beantwortet deine Fragen persönlich unter nicolas@stiuvou.ch."
+            "subtitle": "Dein Einrichtungscoach",
+            "description": "Wie soll sich deine Wohnung anfühlen, und welche Möbel ziehen mit? Raumstudie begleitet dich von diesen ersten Fragen bis zur Einrichtung. Vergleiche Anordnungen und konkrete Möbelmodelle mit Massen und, bei verfügbarem Webzugriff, Preisen und Bezugsquellen. Erst wenn die Auswahl steht, erhältst du Stellplan, 3D-Modell und Raumansichten. Für fotografische Ansichten braucht es Bildbearbeitung. Du kannst auch nur das leere Modell anfordern. Nicolas Glauser beantwortet Fragen persönlich unter nicolas@stiuvou.ch."
           },
           "de-DE": {
-            "subtitle": "Vom Grundriss zum 3D-Modell",
-            "description": "Passt dein Sofa an die Fensterwand? Lade deinen Grundriss hoch. Raumstudie prüft den Massstab und fragt bei fehlenden Massen oder unklaren Öffnungen nach. Lade das leere 3D-Modell (GLB) und den Stellplan (SVG) herunter und vergleiche anschliessend verschiedene Möblierungen aus demselben Blickwinkel. Wenn die Bildbearbeitung verfügbar ist, kannst du aus dem Originalrender eine fotografische Ansicht erstellen lassen. Die Genauigkeit hängt vom Plan und deinen Massangaben ab. Hilfe zu Raumstudie bekommst du bei Nicolas Glauser. Er beantwortet deine Fragen persönlich unter nicolas@stiuvou.ch."
+            "subtitle": "Dein Einrichtungscoach",
+            "description": "Wie soll sich deine Wohnung anfühlen, und welche Möbel ziehen mit? Raumstudie begleitet dich von diesen ersten Fragen bis zur Einrichtung. Vergleiche Anordnungen und konkrete Möbelmodelle mit Massen und, bei verfügbarem Webzugriff, Preisen und Bezugsquellen. Erst wenn die Auswahl steht, erhältst du Stellplan, 3D-Modell und Raumansichten. Für fotografische Ansichten braucht es Bildbearbeitung. Du kannst auch nur das leere Modell anfordern. Nicolas Glauser beantwortet Fragen persönlich unter nicolas@stiuvou.ch."
           }
         }
       },
@@ -44,9 +44,9 @@
         "commerce": false,
         "commerce_description": "Raumstudie processes no payments, places no orders and uses no affiliate links or commissions. Users can request ordinary product links for furniture.",
         "prompts": [
-          "Build the empty 3D model from my floor plan. Ask me about any missing measurements.",
-          "Compare two sofa layouts from the same viewpoint and give me the floor plans.",
-          "Create a photographic view of my living room using the checked model render."
+          "Help me furnish a new apartment. I want to keep my blue sofa and I am unsure which style would suit me.",
+          "Find two dining tables for four that fit the agreed measurements and budget. Explain which you recommend.",
+          "I choose the layout and furniture we just discussed. Now show me the room from the entrance."
         ]
       }
     }

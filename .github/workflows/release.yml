@@ -75,9 +75,9 @@ jobs:
           1. Lade die oben verlinkte Plugin-ZIP herunter und lass sie gepackt.
           2. Öffne als uploadberechtigte Person die [Admin-Konsole](https://admin.openai.com/) im Browser. Wähle den Workspace und dann **Plugins → Hinzufügen → Plugin hochladen**. Lade die ZIP-Datei hoch und gib Raumstudie für die Tester:innen frei.
           3. Öffne in der Desktop-App denselben Workspace. Gehe zu **Plugins → Dein Workspace → Raumstudie** und installiere das Plugin, falls angeboten.
-          4. Wähle in einem neuen Chat mit `@` **Raumstudie** aus und hänge `Testgrundriss-Atelier.pdf` an. Wenn Raumstudie nach der lichten Höhe fragt, antworte mit **2,60 m**.
+          4. Wähle in einem neuen Chat mit `@` **Raumstudie** aus und hänge `Testgrundriss-Atelier.pdf` an. Der Beispielraum hat eine lichte Höhe von **2,60 m**.
 
-          > Zeige mir das Atelier mit Sofa und Tisch in zwei Varianten. Behalte für beide Ansichten den Blick vom Eingang bei.
+          > Mein dunkelblaues Sofa zieht mit. Für Tisch und Stühle habe ich CHF 1’200. Hilf mir, eine Einrichtung für das Atelier zu finden, und zeig mir am Ende die gewählte Variante.
 
           **Persönliches Konto mit lokalem Work oder Codex:** Die [Desktop-Anleitung](https://github.com/stiuvou/raumstudie#lokal-in-chatgpt-desktop-testen) erklärt die Installation aus GitHub mit der Codex CLI.
 
