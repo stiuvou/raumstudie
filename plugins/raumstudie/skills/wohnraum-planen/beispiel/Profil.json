@@ -1,0 +1,14 @@
+{
+  "bestand": {
+    "sofa": {
+      "anzahl": 1
+    }
+  },
+  "anforderungen": [
+    {
+      "funktion": "beistelltisch",
+      "mindestens": 1
+    }
+  ],
+  "ausgeschlossene_moebelmarken": []
+}

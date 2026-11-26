@@ -1,0 +1,15 @@
+{
+  "auge_m": [
+    2.5,
+    1.55,
+    0.18
+  ],
+  "ziel_m": [
+    2.5,
+    0.82,
+    2.9
+  ],
+  "bildwinkel_horizontal_grad": 105,
+  "breite": 1000,
+  "hoehe": 700
+}

@@ -1,0 +1,112 @@
+{
+  "quelle": "Fiktives Beispielzimmer",
+  "massbezug": "Synthetische Innenmasse 5,00 × 4,00 m.",
+  "hoehe": 2.6,
+  "annahmen": [
+    "Die Beispielgeometrie und alle Möbelmasse sind frei gewählt."
+  ],
+  "raeume": [
+    {
+      "name": "Atelier",
+      "wohnbereich": true,
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ]
+    }
+  ],
+  "waende": [
+    {
+      "name": "Eingang",
+      "a": [
+        -0.08,
+        -0.08
+      ],
+      "b": [
+        5.08,
+        -0.08
+      ],
+      "dicke": 0.16,
+      "oeffnungen": [
+        {
+          "art": "tuer",
+          "name": "Eingangstür",
+          "von": 0.35,
+          "bis": 1.25,
+          "unten": 0,
+          "oben": 2.07,
+          "fluegel": 1,
+          "band": "anfang",
+          "seite": 1
+        }
+      ]
+    },
+    {
+      "name": "Rechts",
+      "a": [
+        5.08,
+        -0.08
+      ],
+      "b": [
+        5.08,
+        4.08
+      ],
+      "dicke": 0.16,
+      "oeffnungen": []
+    },
+    {
+      "name": "Fensterwand",
+      "a": [
+        5.08,
+        4.08
+      ],
+      "b": [
+        -0.08,
+        4.08
+      ],
+      "dicke": 0.16,
+      "oeffnungen": [
+        {
+          "art": "fenster",
+          "name": "Fenster",
+          "von": 0.9,
+          "bis": 3.7,
+          "unten": 0.7,
+          "oben": 2.22,
+          "rahmenbreite_m": 0.055,
+          "pfosten_m": [
+            1.4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Links",
+      "a": [
+        -0.08,
+        4.08
+      ],
+      "b": [
+        -0.08,
+        -0.08
+      ],
+      "dicke": 0.16,
+      "oeffnungen": []
+    }
+  ],
+  "freihalten": []
+}

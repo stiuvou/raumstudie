@@ -1,0 +1,53 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "raumstudie",
+  "version": "0.3.2",
+  "description": "Build a 3D model from a floor plan, compare furniture layouts and create room views from the model.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Raumstudie",
+        "shortDescription": "From floor plan to 3D model",
+        "longDescription": "Upload a floor plan to see how your furniture fits. Raumstudie checks the scale and asks about missing dimensions or unclear openings before building the empty room. Download the 3D model (GLB) and floor plan (SVG), then try different furniture layouts from the same viewpoint. Where image editing is available, request a photographic view based on the original model render. Accuracy depends on the plan and the measurements you provide. For help with Raumstudie, email nicolas@stiuvou.ch. Nicolas Glauser personally handles and replies to these enquiries.",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Build the empty 3D model from my floor plan. Ask me about any missing measurements.",
+          "Compare two sofa layouts from the same viewpoint and give me the floor plans.",
+          "Create a photographic view of my living room using the checked model render."
+        ],
+        "logo": "./assets/raumstudie.png",
+        "composerIcon": "./assets/raumstudie.png",
+        "developerName": "Stiuvou GmbH",
+        "capabilities": []
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Added a direct support contact for Raumstudie. Nicolas Glauser personally handles support for Stiuvou GmbH.",
+        "translations": {
+          "de-CH": {
+            "subtitle": "Vom Grundriss zum 3D-Modell",
+            "description": "Passt dein Sofa an die Fensterwand? Lade deinen Grundriss hoch. Raumstudie prüft den Massstab und fragt bei fehlenden Massen oder unklaren Öffnungen nach. Lade das leere 3D-Modell (GLB) und den Stellplan (SVG) herunter und vergleiche anschliessend verschiedene Möblierungen aus demselben Blickwinkel. Wenn die Bildbearbeitung verfügbar ist, kannst du aus dem Originalrender eine fotografische Ansicht erstellen lassen. Die Genauigkeit hängt vom Plan und deinen Massangaben ab. Hilfe zu Raumstudie bekommst du bei Nicolas Glauser. Er beantwortet deine Fragen persönlich unter nicolas@stiuvou.ch."
+          },
+          "de-DE": {
+            "subtitle": "Vom Grundriss zum 3D-Modell",
+            "description": "Passt dein Sofa an die Fensterwand? Lade deinen Grundriss hoch. Raumstudie prüft den Massstab und fragt bei fehlenden Massen oder unklaren Öffnungen nach. Lade das leere 3D-Modell (GLB) und den Stellplan (SVG) herunter und vergleiche anschliessend verschiedene Möblierungen aus demselben Blickwinkel. Wenn die Bildbearbeitung verfügbar ist, kannst du aus dem Originalrender eine fotografische Ansicht erstellen lassen. Die Genauigkeit hängt vom Plan und deinen Massangaben ab. Hilfe zu Raumstudie bekommst du bei Nicolas Glauser. Er beantwortet deine Fragen persönlich unter nicolas@stiuvou.ch."
+          }
+        }
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "Raumstudie processes no payments, places no orders and uses no affiliate links or commissions. Users can request ordinary product links for furniture.",
+        "prompts": [
+          "Build the empty 3D model from my floor plan. Ask me about any missing measurements.",
+          "Compare two sofa layouts from the same viewpoint and give me the floor plans.",
+          "Create a photographic view of my living room using the checked model render."
+        ]
+      }
+    }
+  },
+  "author": {
+    "name": "Stiuvou GmbH",
+    "email": "nicolas@stiuvou.ch",
+    "url": "https://www.stiuvou.ch/"
+  }
+}

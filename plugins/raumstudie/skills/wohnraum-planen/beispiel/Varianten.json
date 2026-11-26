@@ -1,0 +1,58 @@
+[
+  {
+    "kennung": "A",
+    "wunsch": "Sofa an der rechten Wand",
+    "auswahl": [
+      {
+        "id": "sofa",
+        "raeume": [
+          "Atelier"
+        ],
+        "pose": [
+          4.51,
+          2.4,
+          -90
+        ]
+      },
+      {
+        "id": "tisch",
+        "raeume": [
+          "Atelier"
+        ],
+        "pose": [
+          3.53,
+          2.4,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "kennung": "B",
+    "wunsch": "Sofa an der linken Wand",
+    "auswahl": [
+      {
+        "id": "sofa",
+        "raeume": [
+          "Atelier"
+        ],
+        "pose": [
+          0.5,
+          2.57,
+          90
+        ]
+      },
+      {
+        "id": "tisch",
+        "raeume": [
+          "Atelier"
+        ],
+        "pose": [
+          1.54,
+          2.57,
+          90
+        ]
+      }
+    ]
+  }
+]

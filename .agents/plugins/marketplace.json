@@ -1,0 +1,20 @@
+{
+  "name": "wohnatelier",
+  "interface": {
+    "displayName": "Wohnatelier"
+  },
+  "plugins": [
+    {
+      "name": "raumstudie",
+      "source": {
+        "source": "local",
+        "path": "./plugins/raumstudie"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
