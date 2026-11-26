@@ -2,39 +2,47 @@
 
 **Passt das Sofa besser an die linke oder an die rechte Wand?** Lade einen Grundriss hoch und probiere beide Varianten aus. Raumstudie baut zuerst die leere Wohnung in 3D. Anschliessend kannst du Möbel umstellen und die Varianten aus demselben Blickwinkel vergleichen.
 
-[**Skill für ChatGPT herunterladen ↓**](https://github.com/stiuvou/raumstudie/raw/refs/heads/main/downloads/wohnraum-planen.zip) · [**Testgrundriss herunterladen ↓**](https://github.com/stiuvou/raumstudie/raw/refs/heads/main/beispiel/Testgrundriss-Atelier.pdf) · [Beispielergebnisse als ZIP ↓](https://github.com/stiuvou/raumstudie/raw/refs/heads/main/downloads/Atelier-Ergebnisse.zip)
+[**Raumstudie 0.3.2 · Plugin-ZIP herunterladen**](https://github.com/stiuvou/raumstudie/releases/download/v0.3.2/Raumstudie-0.3.2-Plugin.zip) · [Testgrundriss (PDF)](https://github.com/stiuvou/raumstudie/releases/download/v0.3.2/Testgrundriss-Atelier.pdf)
 
-![Zwei Modellansichten vom selben Standort im fiktiven Atelier. Die Stellpläne darunter zeigen die beiden Positionen von Sofa und Tisch.](beispiel/Atelier-Vergleich.png)
+![Zwei Modellansichten vom Eingang des fiktiven Ateliers. Die Stellpläne darunter zeigen die beiden Positionen von Sofa und Tisch.](beispiel/Atelier-Vergleich.png)
 
-## In ChatGPT testen
+## Plugin hochladen und in ChatGPT Desktop verwenden
 
-1. Lade oben den **Skill für ChatGPT** herunter. Lass die Datei `wohnraum-planen.zip` gepackt.
-2. Öffne in ChatGPT **Plugins → Skills → Create → Upload from your computer** und wähle die ZIP-Datei. Der Upload setzt einen dafür freigeschalteten Workspace und die entsprechende Berechtigung voraus. [ChatGPT-Hilfe zum Skill-Upload](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-3. Starte einen neuen Chat mit Dateiverarbeitung und Python. Hänge den **Testgrundriss** an und kopiere den folgenden Auftrag hinein.
+**Der ZIP-Upload erfolgt im Browser.** Eine Person mit Upload-Berechtigung im verwalteten ChatGPT-Workspace richtet das Plugin einmal ein. Wer im Workspace Zugriff erhält, kann es anschliessend in der Desktop-App auswählen.
 
-> Nutze den Skill «wohnraum-planen». Wie wirkt dieses Atelier mit einem salbeigrünen Zweisitzer und einem kleinen Holztisch? Baue zuerst das leere 3D-Modell. Zeige mir danach zwei Stellpläne und die Ansichten vom Eingang aus.
+1. Lade **`Raumstudie-0.3.2-Plugin.zip`** über den Link oben herunter. Lass die Datei gepackt.
+2. Öffne die [OpenAI-Admin-Konsole](https://admin.openai.com/) **im Browser** und wähle deinen ChatGPT-Workspace. Gehe zu **Plugins → Hinzufügen → Plugin hochladen** und wähle die ZIP-Datei. Gib Raumstudie für die vorgesehenen Tester:innen frei.
+3. Öffne **ChatGPT Desktop** mit demselben Workspace. Wähle in der Seitenleiste **Plugins → Dein Workspace → Raumstudie**. Klicke auf **Installieren**, falls die Schaltfläche erscheint.
+4. Starte einen neuen Chat, tippe `@` und wähle **Raumstudie**. Hänge jetzt deinen Grundriss oder das Test-PDF an.
 
-Im fiktiven Grundriss stehen die Innenmasse von **5,00 × 4,00 m**. Die Deckenhöhe ist absichtlich offen. Wenn Raumstudie danach fragt, antworte mit **«Die lichte Raumhöhe ist 2,60 m.»** Im Ergebnis kannst du kontrollieren, ob die Tür dem zweigeteilten Fenster gegenüberliegt und ob das Sofa bei gleichbleibender Kamera die Seite wechselt.
+Fehlt der Upload in der Admin-Konsole, kann eine berechtigte Person in deinem Workspace den Import übernehmen. Für ein persönliches Konto mit lokalem Codex gibt es den folgenden Installationsweg. [OpenAI-Hilfe zum Plugin-Upload](https://help.openai.com/de-de/articles/20001256-plugins-in-chatgpt)
 
-**Ohne Skill-Upload:** Die [Beispielergebnisse](https://github.com/stiuvou/raumstudie/raw/refs/heads/main/downloads/Atelier-Ergebnisse.zip) kannst du direkt herunterladen und entpacken. Öffne `Vergleich.html` im Browser für die beiden Stellpläne und 3D-Dateien. In `Ansicht-A` und `Ansicht-B` findest du die Originalansichten. Für eigene Grundrisse steht auch der lokale Codex-Weg offen.
+## Lokal in ChatGPT Desktop testen
+
+Wer **Work oder Codex lokal** in der Desktop-App nutzt und die **Codex CLI mit Plugin-Unterstützung** installiert hat, kann Raumstudie direkt aus diesem GitHub-Repository einrichten. Führe im Terminal aus:
+
+```sh
+codex plugin marketplace add stiuvou/raumstudie --ref v0.3.2
+codex plugin add raumstudie@wohnatelier
+```
+
+Beende die Desktop-App vollständig und öffne sie erneut. Starte eine **lokale** Work- oder Codex-Sitzung. Im Plugin-Verzeichnis findest du Raumstudie unter der Quelle **Wohnatelier**. [OpenAI-Dokumentation zu lokalen Plugin-Marktplätzen](https://developers.openai.com/plugins/build/plugins/)
+
+## Erster Test mit dem Atelier
+
+Hänge den [Testgrundriss](https://github.com/stiuvou/raumstudie/releases/download/v0.3.2/Testgrundriss-Atelier.pdf) in einem neuen Chat mit Raumstudie an und gib diesen Auftrag ein:
+
+> Plane dieses Atelier mit einem salbeigrünen Zweisitzer und einem kleinen Holztisch. Baue zuerst das leere 3D-Modell. Zeige mir danach zwei Stellpläne und beide Ansichten vom Eingang aus.
+
+Im Plan stehen die Innenmasse von **5,00 × 4,00 m**. Die Raumhöhe ist absichtlich offen. Wenn Raumstudie danach fragt, antworte mit **«Die lichte Raumhöhe beträgt 2,60 m.»** Prüfe anschliessend, ob die Tür dem zweigeteilten Fenster gegenüberliegt und ob das Sofa bei gleichem Kamerastandort die Seite wechselt.
+
+Du kannst die [Beispielergebnisse als ZIP](https://github.com/stiuvou/raumstudie/releases/download/v0.3.2/Atelier-Ergebnisse.zip) auch direkt ansehen. Entpacke die Datei und öffne `Vergleich.html` für beide Stellpläne und Modelle. In `Ansicht-A` und `Ansicht-B` liegen die Originalrender.
 
 ## Den eigenen Grundriss verwenden
 
 Hänge einen gut lesbaren Grundriss als PDF, PNG oder JPEG an. Eine beschriftete Wandlänge oder eine klar abgegrenzte Nettofläche hilft beim Skalieren. Gib die lichte Raumhöhe an, wenn du sie kennst. Für ein vorhandenes Möbel helfen ein Foto und die Aussenmasse.
 
 Du erhältst ein **3D-Modell als GLB**, einen **Stellplan als SVG** und auf Wunsch eine **Ansicht aus dem möblierten Modell**. Für eine fotografische Ausarbeitung braucht der Chat zusätzlich Bildbearbeitung mit Referenzbild. Der Originalrender bleibt zum Vergleichen verfügbar.
-
-## Das vollständige Plugin installieren
-
-| Umgebung | Installation |
-| --- | --- |
-| **Verwalteter ChatGPT-Workspace** | Als uploadberechtigte:r Administrator:in das [Plugin-ZIP 0.3.2](https://github.com/stiuvou/raumstudie/raw/refs/heads/main/downloads/Raumstudie-0.3.2-Plugin.zip) herunterladen. In der Admin-Konsole den Workspace auswählen, dann **Plugins → Add → Upload plugin** öffnen und den vorgesehenen Tester:innen Zugriff geben. [OpenAI-Anleitung](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) |
-| **Codex lokal** | Mit einer aktuellen Codex CLI die beiden Befehle unten ausführen und eine neue Sitzung öffnen. [Dokumentation zu Plugin-Marktplätzen](https://developers.openai.com/plugins/build/plugins/) |
-
-```sh
-codex plugin marketplace add stiuvou/raumstudie --ref v0.3.2
-codex plugin add raumstudie@wohnatelier
-```
 
 <details>
 <summary>Beispiel auf dem eigenen Rechner nachbauen</summary>

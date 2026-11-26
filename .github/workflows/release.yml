@@ -2,6 +2,11 @@ name: Testversion veröffentlichen
 
 on:
   workflow_dispatch:
+    inputs:
+      update_notes:
+        description: Anleitung eines bestehenden Releases aktualisieren
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -18,7 +23,9 @@ concurrency:
 jobs:
   publish:
     if: >-
-      github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Release: v')
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.head_commit.message, 'Release: v') ||
+      startsWith(github.event.head_commit.message, 'Release notes: v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -55,27 +62,34 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.package.outputs.version }}
+          UPDATE_NOTES: >-
+            ${{ inputs.update_notes == true || startsWith(github.event.head_commit.message, 'Release notes: v') }}
         run: |
           tag="v$VERSION"
+          notes="$RUNNER_TEMP/raumstudie.md"
+          printf '**[Raumstudie %s · Plugin-ZIP herunterladen](%s/%s/releases/download/%s/Raumstudie-%s-Plugin.zip)**\n\n' \
+            "$VERSION" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$tag" "$VERSION" > "$notes"
+          cat >> "$notes" <<'NOTES'
+          **Plugin im Browser hochladen, in ChatGPT Desktop verwenden**
+
+          1. Lade die oben verlinkte Plugin-ZIP herunter und lass sie gepackt.
+          2. Öffne als uploadberechtigte Person die [Admin-Konsole](https://admin.openai.com/) im Browser. Wähle den Workspace und dann **Plugins → Hinzufügen → Plugin hochladen**. Lade die ZIP-Datei hoch und gib Raumstudie für die Tester:innen frei.
+          3. Öffne in der Desktop-App denselben Workspace. Gehe zu **Plugins → Dein Workspace → Raumstudie** und installiere das Plugin, falls angeboten.
+          4. Wähle in einem neuen Chat mit `@` **Raumstudie** aus und hänge `Testgrundriss-Atelier.pdf` an. Wenn Raumstudie nach der lichten Höhe fragt, antworte mit **2,60 m**.
+
+          > Zeige mir das Atelier mit Sofa und Tisch in zwei Varianten. Behalte für beide Ansichten den Blick vom Eingang bei.
+
+          **Persönliches Konto mit lokalem Work oder Codex:** Die [Desktop-Anleitung](https://github.com/stiuvou/raumstudie#lokal-in-chatgpt-desktop-testen) erklärt die Installation aus GitHub mit der Codex CLI.
+
+          Für einen Blick auf die fertigen Stellpläne und Modelle entpacke `Atelier-Ergebnisse.zip` und öffne `Vergleich.html`. [Bildvergleich und Feedback](https://github.com/stiuvou/raumstudie#raumstudie)
+          NOTES
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Das Release $tag ist bereits veröffentlicht."
+            if [[ "$UPDATE_NOTES" == true ]]; then
+              gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes-file "$notes"
+            fi
             exit 0
           fi
-          cat > "$RUNNER_TEMP/raumstudie.md" <<'NOTES'
-          **Lust auf eine Stellprobe?** Lade den fiktiven Atelier-Grundriss herunter und vergleiche zwei Positionen für Sofa und Tisch.
-
-          | Datei | Verwendung |
-          | --- | --- |
-          | `wohnraum-planen.zip` | In einem freigeschalteten ChatGPT-Workspace unter **Plugins → Skills → Create → Upload from your computer** hochladen. |
-          | `Testgrundriss-Atelier.pdf` | Im neuen Chat anhängen. Die lichte Höhe beträgt 2,60 m. |
-          | `Atelier-Ergebnisse.zip` | Entpacken und `Vergleich.html` für Stellpläne und 3D-Modelle öffnen. Die Originalrender liegen in den Ansichtsordnern. |
-          | Plugin-ZIP | Vollständiges Paket für den Import durch Workspace-Administrator:innen. |
-
-          > Nutze den Skill «wohnraum-planen». Zeige mir das Atelier mit Sofa und Tisch in zwei Varianten. Behalte für beide Ansichten den Blick vom Eingang bei.
-
-          [Installationsanleitung und Bildvergleich](https://github.com/stiuvou/raumstudie#raumstudie) · [Feedback](https://github.com/stiuvou/raumstudie/issues/new)
-          NOTES
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Raumstudie $VERSION · Öffentliche Testversion" --notes-file "$RUNNER_TEMP/raumstudie.md" \
+            --title "Raumstudie $VERSION · Öffentliche Testversion" --notes-file "$notes" \
             "downloads/Raumstudie-$VERSION-Plugin.zip" downloads/wohnraum-planen.zip \
             beispiel/Testgrundriss-Atelier.pdf downloads/Atelier-Ergebnisse.zip
